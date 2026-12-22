@@ -1,0 +1,63 @@
+apiVersion: external-secrets.io/v1
+kind: ClusterSecretStore
+metadata:
+  name: vault-backend
+spec:
+  provider:
+    vault:
+      server: https://vault.internal.example.com:8200
+      path: secret
+      version: v2
+      auth:
+        appRole:
+          path: approle
+          roleId: "00000000-0000-0000-0000-000000000000"
+          secretRef:
+            name: vault-approle-creds
+            namespace: external-secrets
+            key: secret-id
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: registry-dockerconfig
+  namespace: platform-prod
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: vault-backend
+  target:
+    name: registry-dockerconfig
+    creationPolicy: Owner
+    template:
+      type: kubernetes.io/dockerconfigjson
+      data:
+        .dockerconfigjson: |
+          {"auths":{"registry.internal.example.com:8087":{"username":"{{ .user }}","password":"{{ .pass }}"}}}
+  data:
+    - secretKey: user
+      remoteRef:
+        key: onprem/ci
+        property: registry_user
+    - secretKey: pass
+      remoteRef:
+        key: onprem/ci
+        property: registry_pass
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: app-runtime-secrets
+  namespace: platform-prod
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: vault-backend
+  target:
+    name: app-runtime-secrets
+    creationPolicy: Owner
+  dataFrom:
+    - extract:
+        key: onprem/platform-app/prod

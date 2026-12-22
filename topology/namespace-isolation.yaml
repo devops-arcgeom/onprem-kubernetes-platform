@@ -1,0 +1,69 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: platform-prod-critical
+value: 100000
+preemptionPolicy: PreemptLowerPriority
+globalDefault: false
+description: "Guaranteed capacity for bare-metal production workloads."
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: platform-stage-medium
+value: 50000
+preemptionPolicy: PreemptLowerPriority
+globalDefault: false
+description: "Preempts dev workloads during bare-metal node contention."
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: platform-dev-low
+value: 10000
+preemptionPolicy: Never
+globalDefault: false
+description: "Best-effort capacity for development environments."
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: platform-prod-quota
+  namespace: platform-prod
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 2Gi
+    limits.cpu: "4"
+    limits.memory: 4Gi
+    pods: "20"
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: platform-prod-limits
+  namespace: platform-prod
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: 300m
+        memory: 256Mi
+      defaultRequest:
+        cpu: 50m
+        memory: 64Mi
+      max:
+        cpu: "1"
+        memory: 512Mi
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: platform-prod-pdb
+  namespace: platform-prod
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/part-of: platform-app
+      environment: prod

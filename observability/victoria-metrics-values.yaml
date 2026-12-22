@@ -1,0 +1,72 @@
+victoria-metrics-operator:
+  nodeSelector:
+    node-role.kubernetes.io/monitoring: ""
+  tolerations:
+    - key: node-role.kubernetes.io/monitoring
+      operator: Exists
+      effect: NoSchedule
+  resources:
+    requests:
+      cpu: 25m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 256Mi
+
+vmsingle:
+  enabled: true
+  spec:
+    retentionPeriod: "14d"
+    storage:
+      volumeClaimTemplate:
+        spec:
+          resources:
+            requests:
+              storage: 20Gi
+    nodeSelector:
+      node-role.kubernetes.io/monitoring: ""
+    tolerations:
+      - key: node-role.kubernetes.io/monitoring
+        operator: Exists
+        effect: NoSchedule
+    resources:
+      requests:
+        cpu: 50m
+        memory: 192Mi
+      limits:
+        cpu: 500m
+        memory: 768Mi
+
+vmagent:
+  enabled: true
+  spec:
+    scrapeInterval: 30s
+    nodeSelector:
+      node-role.kubernetes.io/monitoring: ""
+    tolerations:
+      - key: node-role.kubernetes.io/monitoring
+        operator: Exists
+        effect: NoSchedule
+    resources:
+      requests:
+        cpu: 30m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+
+grafana:
+  enabled: true
+  nodeSelector:
+    node-role.kubernetes.io/monitoring: ""
+  tolerations:
+    - key: node-role.kubernetes.io/monitoring
+      operator: Exists
+      effect: NoSchedule
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
