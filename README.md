@@ -3,7 +3,7 @@
 </div>
 
 <div align="left">
-  ⬅️ Back to <a href="https://github.com/devops-arcgeom/devops-portfolio#track-b"><b>DevOps Portfolio</b></a> &nbsp;·&nbsp; <b>Topic:</b> on-prem &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/ansible-k8s-automation"><b>ansible-k8s-automation</b></a>
+  ⬅️ Back to <a href="https://github.com/devops-arcgeom#track-b"><b>DevOps Portfolio</b></a> &nbsp;·&nbsp; <b>Topic:</b> on-prem &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/ansible-k8s-automation"><b>ansible-k8s-automation</b></a>
 </div>
 
 <div align="center">
@@ -34,7 +34,7 @@
 <p>
   <a href="#deploy"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20QUICK%20START-0066FF?style=for-the-badge" alt="Quick Start" /></a>
   <a href="topology/namespace-isolation.yaml"><img src="https://img.shields.io/badge/ISOLATION%20MANIFESTS-181717?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Isolation Manifests" /></a>
-  <a href="https://github.com/devops-arcgeom/devops-portfolio#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ALL%20REPOS-10B981?style=for-the-badge" alt="All Repos" /></a>
+  <a href="https://github.com/devops-arcgeom#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ALL%20REPOS-10B981?style=for-the-badge" alt="All Repos" /></a>
 </p>
 
 </div>
@@ -227,14 +227,14 @@ Yes — pair it with **[cloudflare-zero-trust-edge](https://github.com/devops-ar
 <div align="center">
 
 <p>
-  <a href="https://github.com/devops-arcgeom/devops-portfolio#track-b">🏠 <b>Back to Portfolio</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/devops-arcgeom#track-b">🏠 <b>Back to Portfolio</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/devops-arcgeom/ansible-k8s-automation"><b>ansible-k8s-automation</b></a> &nbsp;·&nbsp;
   <a href="#deploy">quick start</a> &nbsp;·&nbsp;
   <a href="#security">security</a> &nbsp;·&nbsp;
   <a href="#faq">faq</a>
 </p>
 
-<p><b>Part of the <a href="https://github.com/devops-arcgeom/devops-portfolio">DevOps Portfolio</a> — Topic: on-prem.</b></p>
+<p><b>Part of the <a href="https://github.com/devops-arcgeom">DevOps Portfolio</a> — Topic: on-prem.</b></p>
 
 <p><sub>#OnPremises &nbsp;·&nbsp; #Kubernetes &nbsp;·&nbsp; #VictoriaMetrics &nbsp;·&nbsp; #VictoriaLogs &nbsp;·&nbsp; #Vault</sub></p>
 
