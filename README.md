@@ -46,12 +46,12 @@
 
 Defines the **bare-metal Kubernetes runtime layer** built on clusters provisioned by **[ansible-k8s-automation →](https://github.com/devops-arcgeom/ansible-k8s-automation)**. Replaces heavy cloud stacks with lean, sovereign self-hosted services and strict node isolation.
 
-| Challenge | Before | **After (Measured Impact)** |
-| :--- | :--- | :--- |
-| **Heavy Telemetry** | ELK + Prometheus use 3–4 GiB RAM | **~75% less RAM** — full metrics &amp; logs in **&lt; 750 MiB** |
-| **Noisy Neighbors** | Dev spikes starve production pods | **100% prod protection** via 3-tier PriorityClass + PDB |
-| **Static Secrets** | Plaintext secrets committed in Git | **Hourly Vault sync** via External Secrets Operator v1 |
-| **Disk Exhaustion** | Unbounded logs fill node storage | **14-day retention** with explicit 20 GiB / 10 GiB PVC caps |
+| Area | Result |
+| :--- | :--- |
+| **Heavy Telemetry** | **~75% less RAM** — full metrics &amp; logs in **&lt; 750 MiB** |
+| **Noisy Neighbors** | **100% prod protection** via 3-tier PriorityClass + PDB |
+| **Static Secrets** | **Hourly Vault sync** via External Secrets Operator v1 |
+| **Disk Exhaustion** | **14-day retention** with explicit 20 GiB / 10 GiB PVC caps |
 
 > 🏢 Topic: **on-prem** — zero AWS dependencies.
 
@@ -60,26 +60,15 @@ Defines the **bare-metal Kubernetes runtime layer** built on clusters provisione
 <a id="features"></a>
 ## ✨ Key Features
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### 🧱 Multi-Environment Isolation
 * **3-tier PriorityClass** (prod 100000 / stage 50000 / dev 10000) protects live traffic
 * **ResourceQuota &amp; LimitRange** enforce sane defaults and strict ceilings
 * **Dedicated ingress nodes** isolate L7 routing from application workloads
 
-</td>
-<td valign="top" width="50%">
-
 ### 📊 Vault &amp; Lean Telemetry
 * **Self-hosted Vault AppRole** syncs registry and runtime secrets via ESO v1
 * **VictoriaMetrics + VictoriaLogs** deliver PromQL and LogsQL in &lt; 750 MiB RAM
 * **Fluent Bit DaemonSet** ships gzip-compressed container logs from all nodes
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@ Defines the **bare-metal Kubernetes runtime layer** built on clusters provisione
 4. **Launch compact observability** pinned strictly to dedicated monitoring nodes.
 
 ```mermaid
-flowchart LR
+flowchart TD
     ING["Ingress Nodes\n(prod · stage · dev)"] --> WRK["Worker Nodes\nPriorityClass · Quota · PDB"]
     WRK -->|metrics & gzip logs| MON["Monitoring Nodes\nVictoriaMetrics · VictoriaLogs\n(< 750 MiB RAM)"]
     VAULT["Self-Hosted Vault\n(AppRole → ESO v1)"] -.->|secret sync| WRK
@@ -103,48 +92,22 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Security &amp; Reliability
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 🔐 Short-Lived AppRole Sync
-Zero plaintext secrets in Git — Kubernetes secrets refresh automatically from Vault.
-
-</td>
-<td valign="top" width="50%">
-
-### 🛡️ Guaranteed Prod Capacity
-Under pressure, Kubernetes evicts dev first, then stage, shielding production.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🧱 Role-Taint Separation
-NoSchedule taints keep log ingestion and ingress isolated from business apps.
-
-</td>
-<td valign="top" width="50%">
-
-### 📉 Bounded 14d Storage
-Explicit retention and PVC limits keep bare-metal disks safe and predictable.
-
-</td>
-</tr>
-</table>
+* **🔐 Short-Lived AppRole Sync** — Zero plaintext secrets in Git — Kubernetes secrets refresh automatically from Vault.
+* **🛡️ Guaranteed Prod Capacity** — Under pressure, Kubernetes evicts dev first, then stage, shielding production.
+* **🧱 Role-Taint Separation** — NoSchedule taints keep log ingestion and ingress isolated from business apps.
+* **📉 Bounded 14d Storage** — Explicit retention and PVC limits keep bare-metal disks safe and predictable.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Quick Start
 
-| Step | Component | Target |
-| :-: | :--- | :--- |
-| **1** | topology/namespace-isolation.yaml | PriorityClass, Quota, Limits &amp; PDB |
-| **2** | security/vault-eso-store.yaml | Vault ClusterSecretStore &amp; ExternalSecrets |
-| **3** | networking/ingress-gateway.yaml | Dedicated environment ingress services |
-| **4** | observability/* | VictoriaMetrics, VictoriaLogs &amp; Fluent Bit |
+| Step | Details |
+| :--- | :--- |
+| **1 · topology/namespace-isolation.yaml** | PriorityClass, Quota, Limits &amp; PDB |
+| **2 · security/vault-eso-store.yaml** | Vault ClusterSecretStore &amp; ExternalSecrets |
+| **3 · networking/ingress-gateway.yaml** | Dedicated environment ingress services |
+| **4 · observability/** | VictoriaMetrics, VictoriaLogs &amp; Fluent Bit |
 
 <details>
 <summary>📋 <b>View Deployment Commands</b></summary>

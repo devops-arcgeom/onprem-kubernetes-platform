@@ -46,12 +46,12 @@
 
 Определяет **runtime-архитектуру bare-metal Kubernetes**, разворачиваемую с помощью **[ansible-k8s-automation →](https://github.com/devops-arcgeom/ansible-k8s-automation/blob/main/README.ru.md)**. Заменяет тяжёлые облачные стеки лёгкими локальными сервисами со строгой изоляцией ролей.
 
-| Задача | Было | **Стало (измеримый эффект)** |
-| :--- | :--- | :--- |
-| **Тяжёлая телеметрия** | ELK + Prometheus требуют 3–4 ГиБ RAM | **~75% меньше RAM** — метрики и логи в **&lt; 750 МиБ** |
-| **Шумные соседи** | Всплески dev вытесняют prod | **100% защита prod** (3 уровня PriorityClass + PDB) |
-| **Статичные секреты** | Открытые секреты в Git | **Ежечасная синхронизация Vault** через ESO v1 |
-| **Переполнение диска** | Бесконечные логи забивают ноды | **Retention 14 дней** и лимиты PVC 20 ГиБ / 10 ГиБ |
+| Направление | Результат |
+| :--- | :--- |
+| **Тяжёлая телеметрия** | **~75% меньше RAM** — метрики и логи в **&lt; 750 МиБ** |
+| **Шумные соседи** | **100% защита prod** (3 уровня PriorityClass + PDB) |
+| **Статичные секреты** | **Ежечасная синхронизация Vault** через ESO v1 |
+| **Переполнение диска** | **Retention 14 дней** и лимиты PVC 20 ГиБ / 10 ГиБ |
 
 > 🏢 Тег: **on-prem** — без зависимостей от AWS.
 
@@ -60,26 +60,15 @@
 <a id="features"></a>
 ## ✨ Ключевые возможности
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### 🧱 Изоляция окружений
 * **3 уровня PriorityClass** (prod 100000 / stage 50000 / dev 10000) защищают трафик
 * **ResourceQuota и LimitRange** задают безопасные дефолты и верхние границы
 * **Выделенные ingress-ноды** отделяют L7-маршрутизацию от приложений
 
-</td>
-<td valign="top" width="50%">
-
 ### 📊 Vault и лёгкая телеметрия
 * **Self-hosted Vault AppRole** синхронизирует секреты и registry через ESO v1
 * **VictoriaMetrics и VictoriaLogs** дают PromQL и LogsQL в &lt; 750 МиБ RAM
 * **Fluent Bit DaemonSet** отправляет gzip-сжатые логи со всех нод
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@
 4. **Разверните лёгкий мониторинг** строго на выделенных monitoring-нодах.
 
 ```mermaid
-flowchart LR
+flowchart TD
     ING["Ingress-ноды\n(prod · stage · dev)"] --> WRK["Worker-ноды\nPriorityClass · Quota · PDB"]
     WRK -->|метрики и gzip-логи| MON["Monitoring-ноды\nVictoriaMetrics · VictoriaLogs\n(< 750 МиБ RAM)"]
     VAULT["Свой Vault\n(AppRole → ESO v1)"] -.->|синхронизация| WRK
@@ -103,48 +92,22 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Безопасность и надёжность
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 🔐 Короткоживущий AppRole
-Ноль секретов в Git — объекты Secret обновляются автоматически из Vault.
-
-</td>
-<td valign="top" width="50%">
-
-### 🛡️ Гарантия ресурсов prod
-При нехватке памяти сначала вытесняется dev, затем stage — prod остаётся в строю.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🧱 Разделение через taints
-NoSchedule taints не дают сбору логов и ingress мешать бизнес-сервисам.
-
-</td>
-<td valign="top" width="50%">
-
-### 📉 Ограниченное хранение 14d
-Фиксированный retention и лимиты PVC защищают диски bare-metal нод.
-
-</td>
-</tr>
-</table>
+* **🔐 Короткоживущий AppRole** — Ноль секретов в Git — объекты Secret обновляются автоматически из Vault.
+* **🛡️ Гарантия ресурсов prod** — При нехватке памяти сначала вытесняется dev, затем stage — prod остаётся в строю.
+* **🧱 Разделение через taints** — NoSchedule taints не дают сбору логов и ingress мешать бизнес-сервисам.
+* **📉 Ограниченное хранение 14d** — Фиксированный retention и лимиты PVC защищают диски bare-metal нод.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Быстрый старт
 
-| Шаг | Компонент | Назначение |
-| :-: | :--- | :--- |
-| **1** | topology/namespace-isolation.yaml | PriorityClass, квоты, лимиты и PDB |
-| **2** | security/vault-eso-store.yaml | Vault ClusterSecretStore и ExternalSecrets |
-| **3** | networking/ingress-gateway.yaml | Выделенные ingress-сервисы окружений |
-| **4** | observability/* | VictoriaMetrics, VictoriaLogs и Fluent Bit |
+| Шаг | Описание |
+| :--- | :--- |
+| **1 · topology/namespace-isolation.yaml** | PriorityClass, квоты, лимиты и PDB |
+| **2 · security/vault-eso-store.yaml** | Vault ClusterSecretStore и ExternalSecrets |
+| **3 · networking/ingress-gateway.yaml** | Выделенные ingress-сервисы окружений |
+| **4 · observability/** | VictoriaMetrics, VictoriaLogs и Fluent Bit |
 
 <details>
 <summary>📋 <b>Показать команды развёртывания</b></summary>
