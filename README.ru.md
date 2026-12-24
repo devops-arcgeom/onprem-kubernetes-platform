@@ -3,7 +3,7 @@
 </div>
 
 <div align="left">
-  ⬅️ Назад к <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#track-b"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> on-prem &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/ansible-k8s-automation/blob/main/README.ru.md"><b>ansible-k8s-automation</b></a>
+  ⬅️ Назад к <a href="https://github.com/devops-uz-support/devops-uz-support/blob/main/README.ru.md#track-b"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> on-prem &nbsp;·&nbsp; <a href="https://github.com/devops-uz-support/ansible-k8s-automation/blob/main/README.ru.md"><b>ansible-k8s-automation</b></a>
 </div>
 
 <div align="center">
@@ -34,7 +34,7 @@
 <p>
   <a href="#deploy"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20БЫСТРЫЙ%20СТАРТ-0066FF?style=for-the-badge" alt="Быстрый старт" /></a>
   <a href="topology/namespace-isolation.yaml"><img src="https://img.shields.io/badge/МАНИФЕСТЫ%20ИЗОЛЯЦИИ-181717?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Манифесты изоляции" /></a>
-  <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
+  <a href="https://github.com/devops-uz-support/devops-uz-support/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
 </p>
 
 </div>
@@ -44,7 +44,7 @@
 <a id="overview"></a>
 ## 💎 Обзор и измеримый эффект
 
-Определяет **runtime-архитектуру bare-metal Kubernetes**, разворачиваемую с помощью **[ansible-k8s-automation →](https://github.com/devops-arcgeom/ansible-k8s-automation/blob/main/README.ru.md)**. Заменяет тяжёлые облачные стеки лёгкими локальными сервисами со строгой изоляцией ролей.
+Определяет **runtime-архитектуру bare-metal Kubernetes**, разворачиваемую с помощью **[ansible-k8s-automation →](https://github.com/devops-uz-support/ansible-k8s-automation/blob/main/README.ru.md)**. Заменяет тяжёлые облачные стеки лёгкими локальными сервисами со строгой изоляцией ролей.
 
 | Направление | Результат |
 | :--- | :--- |
@@ -181,7 +181,7 @@ onprem-kubernetes-platform/
 <details>
 <summary><b>Можно ли держать кластер полностью без открытых портов?</b></summary>
 
-Да — подключите **[cloudflare-zero-trust-edge](https://github.com/devops-arcgeom/cloudflare-zero-trust-edge/blob/main/README.ru.md)** через исходящие туннели.
+Да — подключите **[cloudflare-zero-trust-edge](https://github.com/devops-uz-support/cloudflare-zero-trust-edge/blob/main/README.ru.md)** через исходящие туннели.
 
 </details>
 
@@ -190,14 +190,14 @@ onprem-kubernetes-platform/
 <div align="center">
 
 <p>
-  <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#track-b">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/devops-arcgeom/ansible-k8s-automation/blob/main/README.ru.md"><b>ansible-k8s-automation</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/devops-uz-support/devops-uz-support/blob/main/README.ru.md#track-b">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/devops-uz-support/ansible-k8s-automation/blob/main/README.ru.md"><b>ansible-k8s-automation</b></a> &nbsp;·&nbsp;
   <a href="#deploy">запуск</a> &nbsp;·&nbsp;
   <a href="#security">безопасность</a> &nbsp;·&nbsp;
   <a href="#faq">faq</a>
 </p>
 
-<p><b>Часть <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md">DevOps-портфолио</a> — Тег: on-prem.</b></p>
+<p><b>Часть <a href="https://github.com/devops-uz-support/devops-uz-support/blob/main/README.ru.md">DevOps-портфолио</a> — Тег: on-prem.</b></p>
 
 <p><sub>#OnPremises &nbsp;·&nbsp; #Kubernetes &nbsp;·&nbsp; #VictoriaMetrics &nbsp;·&nbsp; #VictoriaLogs &nbsp;·&nbsp; #Vault</sub></p>
 
